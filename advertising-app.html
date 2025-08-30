@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advertising Showcase App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">Showcase of Ad Campaigns</h1>
+            <p class="text-base sm:text-lg text-gray-500">Discover and interact with our latest marketing campaigns.</p>
+        </header>
+
+        <!-- Main Ad List Section -->
+        <div id="main-ad-section">
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button data-category="All" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-indigo-500 text-white shadow-md transition-colors duration-200 hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    All
+                </button>
+                <button data-category="Technology" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-200 text-gray-700 shadow-sm transition-colors duration-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Technology
+                </button>
+                <button data-category="Health" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-200 text-gray-700 shadow-sm transition-colors duration-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Health
+                </button>
+                <button data-category="Food" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-200 text-gray-700 shadow-sm transition-colors duration-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Food
+                </button>
+                <button data-category="Lifestyle" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-200 text-gray-700 shadow-sm transition-colors duration-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Lifestyle
+                </button>
+                <button data-category="Travel" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-200 text-gray-700 shadow-sm transition-colors duration-200 hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Travel
+                </button>
+            </div>
+            
+            <main id="ads-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Ad campaigns will be rendered here by JavaScript -->
+            </main>
+        </div>
+
+        <!-- Ad Detail Section (initially hidden) -->
+        <div id="ad-detail-section" class="hidden">
+            <button id="back-btn" class="mb-6 flex items-center text-gray-600 hover:text-indigo-600 transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                </svg>
+                Back to all ads
+            </button>
+            <div id="ad-detail-content" class="rounded-xl shadow-lg p-6 sm:p-8 bg-gray-100">
+                <!-- Ad details will be rendered here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Message Box for user feedback -->
+        <div id="message-box" class="fixed inset-x-0 bottom-4 w-fit mx-auto px-6 py-3 bg-indigo-600 text-white text-center rounded-full shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none">
+            Ad clicked!
+        </div>
+    </div>
+
+    <script>
+        // Array of mock ad campaign data.
+        const adCampaigns = [
+            {
+                id: 1,
+                title: "Sustainable Living",
+                description: "Explore eco-friendly products for a greener lifestyle. Shop our new collection of reusable and recycled goods.",
+                image: "https://placehold.co/400x300/a855f7/ffffff?text=Eco+Products",
+                buttonText: "Learn More",
+                clicks: 0,
+                category: "Lifestyle"
+            },
+            {
+                id: 2,
+                title: "Future of Tech",
+                description: "Innovate with the latest gadgets and smart devices. Get exclusive access to cutting-edge technology.",
+                image: "https://placehold.co/400x300/f97316/ffffff?text=New+Gadgets",
+                buttonText: "View Details",
+                clicks: 0,
+                category: "Technology"
+            },
+            {
+                id: 3,
+                title: "Artistic Creations",
+                description: "Unleash your creativity with unique art supplies and workshops. Perfect for artists of all skill levels.",
+                image: "https://placehold.co/400x300/10b981/ffffff?text=Art+Supplies",
+                buttonText: "Discover",
+                clicks: 0,
+                category: "Lifestyle"
+            },
+            {
+                id: 4,
+                title: "Fitness Revolution",
+                description: "Achieve your health goals with our state-of-the-art fitness equipment and personalized workout plans.",
+                image: "https://placehold.co/400x300/ef4444/ffffff?text=Fitness+Gear",
+                buttonText: "Get Started",
+                clicks: 0,
+                category: "Health"
+            },
+            {
+                id: 5,
+                title: "Gourmet Food Club",
+                description: "Taste the world with curated food boxes delivered to your door. Fresh ingredients and easy-to-follow recipes.",
+                image: "https://placehold.co/400x300/3b82f6/ffffff?text=Gourmet+Food",
+                buttonText: "Subscribe",
+                clicks: 0,
+                category: "Food"
+            },
+            {
+                id: 6,
+                title: "Luxury Travel",
+                description: "Plan your next unforgettable adventure. Exclusive deals on flights, hotels, and all-inclusive packages.",
+                image: "https://placehold.co/400x300/ec4899/ffffff?text=Travel+Deals",
+                buttonText: "Explore Trips",
+                clicks: 0,
+                category: "Travel"
+            }
+        ];
+
+        // Get the main container elements.
+        const mainAdSection = document.getElementById('main-ad-section');
+        const adDetailSection = document.getElementById('ad-detail-section');
+        const adsContainer = document.getElementById('ads-container');
+        const adDetailContent = document.getElementById('ad-detail-content');
+        const messageBox = document.getElementById('message-box');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const backButton = document.getElementById('back-btn');
+
+        // Function to show a temporary message.
+        function showMessage(message) {
+            messageBox.textContent = message;
+            messageBox.classList.remove('opacity-0', 'pointer-events-none');
+            messageBox.classList.add('opacity-100');
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0', 'pointer-events-none');
+            }, 2000);
+        }
+
+        // Function to render ad campaigns to the page.
+        function renderAdCampaigns(adsToRender) {
+            adsContainer.innerHTML = ''; // Clear previous content
+            adsToRender.forEach(ad => {
+                const adElement = document.createElement('div');
+                adElement.className = 'bg-gray-100 p-6 rounded-xl shadow-md transition-all duration-300 transform hover:scale-105 hover:shadow-xl';
+
+                adElement.innerHTML = `
+                    <div class="mb-4 rounded-xl overflow-hidden">
+                        <img src="${ad.image}" alt="${ad.title}" class="w-full h-40 object-cover rounded-xl">
+                    </div>
+                    <h2 class="text-xl font-bold mb-2 text-gray-800">${ad.title}</h2>
+                    <p class="text-sm text-gray-600 mb-4">${ad.description}</p>
+                    <button id="ad-btn-${ad.id}" class="w-full bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-600 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                        ${ad.buttonText}
+                    </button>
+                `;
+
+                // Append the created element to the container.
+                adsContainer.appendChild(adElement);
+
+                // Add the click event listener to the button.
+                document.getElementById(`ad-btn-${ad.id}`).addEventListener('click', () => {
+                    handleAdClick(ad.id);
+                });
+            });
+        }
+
+        // Function to filter ads based on category.
+        function filterAds(category) {
+            filterButtons.forEach(button => {
+                if (button.dataset.category === category) {
+                    button.classList.add('bg-indigo-500', 'text-white', 'shadow-md');
+                    button.classList.remove('bg-gray-200', 'text-gray-700', 'shadow-sm');
+                } else {
+                    button.classList.remove('bg-indigo-500', 'text-white', 'shadow-md');
+                    button.classList.add('bg-gray-200', 'text-gray-700', 'shadow-sm');
+                }
+            });
+
+            let filteredAds = adCampaigns;
+            if (category !== 'All') {
+                filteredAds = adCampaigns.filter(ad => ad.category === category);
+            }
+            renderAdCampaigns(filteredAds);
+        }
+
+        // Function to show the ad detail section
+        function showAdDetails(adId) {
+            const ad = adCampaigns.find(a => a.id === adId);
+            if (!ad) return;
+
+            // Hide the main section
+            mainAdSection.classList.add('hidden');
+            // Show the detail section
+            adDetailSection.classList.remove('hidden');
+
+            // Populate the detail section
+            adDetailContent.innerHTML = `
+                <div class="mb-6 rounded-xl overflow-hidden">
+                    <img src="${ad.image}" alt="${ad.title}" class="w-full h-auto object-cover rounded-xl">
+                </div>
+                <h2 class="text-2xl font-bold mb-2 text-gray-900">${ad.title}</h2>
+                <p class="text-base text-gray-700 leading-relaxed">${ad.description}</p>
+            `;
+            // Increment click count and show message
+            ad.clicks++;
+            console.log(`Ad "${ad.title}" clicked! Total clicks: ${ad.clicks}`);
+            showMessage(`Ad clicked: ${ad.title}`);
+        }
+
+        // Function to handle the click on an ad campaign button.
+        function handleAdClick(adId) {
+            showAdDetails(adId);
+        }
+
+        // Function to go back to the main view
+        function goBackToMain() {
+            adDetailSection.classList.add('hidden');
+            mainAdSection.classList.remove('hidden');
+        }
+
+        // Add event listeners.
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterAds(button.dataset.category);
+            });
+        });
+
+        backButton.addEventListener('click', goBackToMain);
+
+        // Initial render when the page loads.
+        document.addEventListener('DOMContentLoaded', () => {
+            filterAds('All'); // Initial render
+        });
+    </script>
+</body>
+</html>
